@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    
+    <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico" />
+<link href="./css/bootstrap/bootstrap.css" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="./css/bootstrap/bootstrap-responsive.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="./css/swc.css" />
+<link rel="stylesheet" type="text/css" href="./css/swc-bootstrap.css" />
+<meta charset="UTF-8" />
+<meta http-equiv="last-modified" content="" />
+<!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+<!--[if lt IE 9]>
+  <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+
+    <link rel="stylesheet" type="text/css" href="./css/lesson.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="banner">
+  <a href="http://datacarpentry.org" title="Data Carpentry">
+    <img alt="Data Carpentry banner" src="./img/DC1_logo_small.png" height="50px" />
+  </a>
+</div>
+
+
+      <div class="row-fluid">
+        <div class="span10 offset1">
+	  <!-- start content -->
+          
+          <!-- USING THIS LESSON TEMPLATE -->
+
+<!-- Lesson specific information is taken from the YAML header at the top of the page -->
+
+<!-- THE LESSON INFORMATION -->
+
+<h1>Data Carpentry Spreadsheets for Social Science</h1>
+
+<p>=======</p>
+
+<p>Data Carpentry&#39;s aim is to teach researchers basic concepts, skills,
+and tools for working with data so that they can get more done in less
+time, and with less pain. The lessons below were designed for those interested
+in working with Social Science data in Spreadsheets.</p>
+
+<p><strong>Content Contributors: Christie Bahlai, Aleksandra Pawlik, Jennifer Bryan, Alexander Duryee, Jeffrey Hollister, Daisie Huang, Owen Jones, Ben Marwick, Tracy Teal</strong></p>
+
+<p><strong>Lesson Maintainers: Aleksandra Pawlik, Tracy Teal</strong></p>
+
+<p><strong>Lesson status: Teaching</strong></p>
+
+<h3>Instructors</h3>
+
+<p>See <a href="http://datacarpentry.github.io/spreadsheet-ecology-lesson/instructor_notes.html">Instructor notes</a> on how to teach this lesson.</p>
+
+<!--
+  [Information on Lesson Status Categories]()
+-->
+
+<!-- ###### INDEX OF LESSONS ON THIS TOPIC ###### -->
+
+<h2>Lessons:</h2>
+
+<ol>
+<li><a href="00-intro.html">Introduction</a></li>
+<li><a href="01-format-data.html">Formatting data</a></li>
+<li><a href="02-common-mistakes.html">Common formatting problems</a></li>
+<li><a href="03-dates-as-data.html">Dates as data</a></li>
+<li><a href="05-exporting-data.html">Exporting data</a></li>
+<li><a href="06-data-formats-caveats.html">Data Format Caveats</a></li>
+</ol>
+
+<h2>Slides</h2>
+
+<p>Slides for this lesson: <a href="slides/spreadsheets.pptx">Slides as Powerpoint</a> or <a href="slides/spreadsheets.pdf">Slides as pdf</a></p>
+
+<h2>Data</h2>
+
+<p>Data files for the lesson are <a href="https://www.dropbox.com/s/oirb1rzjzb1vjsg/gapminder-messy.xls?dl=1">available here</a></p>
+
+<h3>Requirements</h3>
+
+<p>Data Carpentry&#39;s teaching is hands-on, so participants are encouraged to use
+their own computers to insure the proper setup of tools for an efficient workflow.
+<em>These lessons assume no prior knowledge of the skills or tools</em>, but working
+through this lesson requires working copies of the software described below.
+To most effectively use these materials, please make sure to install everything
+<em>before</em> working through this lesson.</p>
+
+<div id="r"> <!-- Start of 'R' section. -->
+  <h3>Spreadsheets</h3>
+
+  <p>
+    Spreadsheets are useful for data entry and data organization, and
+some subsetting and sorting of the data as well as getting an overview of the data. To interact with spreadsheets, we can use
+    <a href="https://www.libreoffice.org">LibreOffice</a>,
+    <a href="https://products.office.com/en-us/excel">Microsoft Excel</a>,
+    <a href="http://www.gnumeric.org">Gnumeric</a>,
+    <a href="https://www.openoffice.org">OpenOffice.org</a>, or other programs.
+  Commands may differ a bit between programs, but general ideas for thinking about spreadsheets is the same.
+
+<p>
+For this lesson, if you don't have a spreadsheet program already, you can use <a href="https://www.libreoffice.org">LibreOffice</a>. It's a free, open source spreadsheet program.
+
+
+    <div class="col-md-4">
+      <h4 id="windows">Windows</h4>
+      <p>
+    <ul>
+      <li><b>Download the Installer</b>
+    <br>Install LibreOffice by going to the <a href=https://www.libreoffice.org/download/libreoffice-fresh/>installation page</a>. The version for Windows
+should automatically be selected. Click <b>Download Version 4.4.2</b>. You
+will go to a page that asks about a donation, but you don't need to make one.
+Your download should begin automatically.
+          <li><b>Install LibreOffice</b>
+        <br>Once the installer is downloaded, double click on it and it should install.
+        </ul>
+      </p>
+    </div>
+
+    <div class="col-md-4">
+      <h4 id="macosx">Mac OS X</h4>
+      <p>
+        <ul>
+          <li><b>Download the Installer</b>
+        <br>Install LibreOffice by going to the <a href=https://www.libreoffice.org/download/libreoffice-fresh/>installation page</a>. The version for Mac OS X
+should automatically be selected. Click <b>Download Version 4.4.2</b>. You
+will go to a page that asks about a donation, but you don't need to make one.
+Your download should begin automatically.
+          <li><b>Install LibreOffice</b>
+            <br>The file <i>LibreOffice_4.4.2_MacOS_x86-64</i> should have been downloaded. Double click on this file, and LibreOffice will be installed.
+            </ul>
+      </p>
+
+
+    </div>
+
+    <div class="col-md-4">
+      <h4 id="linux">Linux</h4>
+      <p>
+        <ul>
+          <li><b>Download the Installer</b>
+        <br>Install LibreOffice by going to the <a href=https://www.libreoffice.org/download/libreoffice-fresh/>installation page</a>. The version for Linux
+should automatically be selected. Click <b>Download Version 4.4.2</b>. You
+will go to a page that asks about a donation, but you don't need to make one.
+Your download should begin automatically.
+          <li><b>Install LibreOffice</b>
+            <br>Once the installer is downloaded, double click on it and it should install.
+            </ul>
+      </p>
+
+
+
+    </div>
+
+</div>
+
+<p><p><strong>Twitter</strong>: @datacarpentry</p>
+
+	  <!-- end content -->
+	</div>
+      </div>
+
+      <div class="footer">
+  <a class="label swc-blue-bg" href="">Facebook</a>
+  <a class="label swc-blue-bg" href="">Google+</a>
+  <a class="label swc-blue-bg" href="">Twitter</a>
+  <a class="label swc-blue-bg" href="">GitHub</a>
+  <a class="label swc-blue-bg" href="./LICENSE.html">License</a>
+  <a class="bugreport label swc-blue-bg" href="mailto:?subject=bug%20in%20index.md">Bug Report</a>
+</div>
+
+    </div>
+    <!-- Le javascript
+================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script src="./js/jquery-1.9.1.min.js"></script>
+<script src="./js/bootstrap/bootstrap.min.js"></script>
+
+  </body>
+</html>

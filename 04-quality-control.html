@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    
+      <title>Basic quality assurance and control, and data manipulation in spreadsheets</title>
+    
+    <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico" />
+<link href="./css/bootstrap/bootstrap.css" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="./css/bootstrap/bootstrap-responsive.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="./css/swc.css" />
+<link rel="stylesheet" type="text/css" href="./css/swc-bootstrap.css" />
+<meta charset="UTF-8" />
+<meta http-equiv="last-modified" content="" />
+<!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+<!--[if lt IE 9]>
+  <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+
+    <link rel="stylesheet" type="text/css" href="./css/lesson.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="banner">
+  <a href="http://datacarpentry.org" title="Data Carpentry">
+    <img alt="Data Carpentry banner" src="./img/DC1_logo_small.png" height="50px" />
+  </a>
+</div>
+
+
+      <div class="row-fluid">
+        <div class="span10 offset1">
+	  <!-- start content -->
+          
+          <h1>Basic quality assurance and control, and data manipulation in spreadsheets</h1>
+          
+          <p>Authors:<strong>Christie Bahlai</strong>, <strong>Aleksandra Pawlik</strong><br>
+Contributors: <strong>Jennifer Bryan</strong>, <strong>Alexander Duryee</strong>, <strong>Jeffrey Hollister</strong>, <strong>Daisie Huang</strong>, <strong>Owen Jones</strong>,
+<strong>Ben Marwick</strong>, and <strong>Ethan White</strong></p>
+
+<h2>Optional lesson</h2>
+
+<p>When you have a well-structured data table, you can use several simple
+techniques within your spreadsheet to ensure the data you enter is
+free of errors. These approaches include techniques that are
+implemented <strong>prior to entering data</strong> (<strong>quality assurance</strong>) and
+techniques that are used <strong>after entering data to check for errors</strong>
+(<strong>quality control</strong>).</p>
+
+<h1>Quality Assurance</h1>
+
+<p>Quality assurance stops bad data from ever being entered by checking to see if
+values are valid during data entry. For example, if research is being conducted
+at sites A, B, and C, then the value V (which is right next to B on the
+keyboard) should never be entered. Likewise if one of the kinds of data being
+collected is a count, only integers greater than or equal to zero should be
+allowed.</p>
+
+<p>To control the kind of data entered into a a spreadsheet we use Data Validation
+(Excel) or Validity (Libre Office Calc), to set the values that can be entered
+in each data column.</p>
+
+<p>1. Select the cells or column you want to validate</p>
+
+<p>2. On the <code>Data</code> tab select <code>Data Validation</code></p>
+
+<p><img src="fig/data_validation.png" alt="Image of Data Validation button on Data tab"></p>
+
+<p>3. In the <code>Allow</code> box select the kind of data that should be in the
+   column. Options include whole numbers, decimals, lists of items, dates, and
+   other values.</p>
+
+<p><img src="fig/data_validation_window.png" alt="Image of Data Validation window"></p>
+
+<p>4. After selecting an item enter any additional details. For example if you&#39;ve
+   chosen a list of values then enter a comma-delimited list of allowable
+   values in the <code>Source</code> box.</p>
+
+<p>Let&#39;s try this out by setting the plot column in our spreadsheet to only allow
+plot values that are integers between 1 and 24.</p>
+
+<ol>
+<li>Select the <code>plot_id</code> column</li>
+<li>On the <code>Data</code> tab select <code>Data Validation</code></li>
+<li>In the <code>Allow</code> box select <code>Whole number</code></li>
+<li>Set the minimum and maximum values to 1 and 24.</li>
+</ol>
+
+<p><img src="fig/plot_validation.png" alt="Image of Data Validation window for validating plot values"></p>
+
+<p>Now let&#39;s try entering a new value in the plot column that isn&#39;t a valid
+plot. The spreadsheet stops us from entering the wrong value and asks us if we
+would like to try again.</p>
+
+<p><img src="fig/invalid_value.png" alt="Image of error when trying to enter invalid data"></p>
+
+<p>You can also customize the resulting message to be more informative by entering
+your own message in the <code>Input Message</code> tab</p>
+
+<p><img src="fig/input_message.png" alt="Image of Input Message tab"></p>
+
+<p>and allow invalid data to just result in a warning by modifying the <code>Style</code>
+option on the <code>Error Alert</code> tab.</p>
+
+<p><img src="fig/error_alert.png" alt="Image of Error Alert tab"></p>
+
+<p>Quality assurance can make data entry easier as well as more robust. For
+example, if you use a list of options to restrict data entry, the spreadsheet
+will provide you with a drop-downlist of the available items. So, instead of
+trying to remember how to spell <em>Dipodomys spectabilis</em>, you can just select the
+right option from the list.</p>
+
+<p><img src="fig/drop_down_list.png" alt="Image of drop-down menu"></p>
+
+<h1>Quality Control</h1>
+
+<p><strong>Tip!</strong> <em>Before doing any quality control operations, save your original file with the formulas and a name indicating it is the original data. Create a *</em>separate file** with appropriate naming and versioning, and ensure your data is stored as <strong>values</strong> and not as <strong>formulas</strong>.  Because formulas refer to other cells, and you may be moving cells around, you may compromise the integrity of your data if you do not take this step!*</p>
+
+<p><strong>readMe (README) files:</strong> As you start manipulating your data files, create a readMe document / text file to keep track of your files and document your manipulations so that they may be easily understood and replicated, either by your future self or by an independent researcher. Your readMe file should document all of the files in your data set (including documentation), describe their content and format, and lay out the organizing principles of folders and subfolders. For each of the separate files listed, it is a good idea to document the manipulations or analyses that were carried out on those data.</p>
+
+<!-- [Example: converting all data to values: use soybean aphid suction trap dataset for this section] -->
+
+<h2>Sorting</h2>
+
+<p><strong>Bad values often sort to bottom or top of the column</strong>. For example, if your data should be numeric, then alphabetical and null data will group at the ends of the sorted data. Sort your data by each field, one at a time. Scan through each column, but pay the most attention to the top and the bottom of a column. 
+If your dataset is well-structured and does not contain formulas, sorting should never affect the integrity of your dataset.</p>
+
+<p>Let&#39;s try this with the <em>1980</em> tab in our messy spreadsheet. Go to that tab. Select
+<strong>Data</strong> then select <strong>Sort</strong></p>
+
+<p>Sort by <em>wgt</em> in the order <em>Smallest to Largest</em></p>
+
+<p><img src="fig/sorting.png" alt="Figure of Sorting menu"></p>
+
+<ul>
+<li><p>When you do this sort, do you notice anything strange?</p></li>
+<li><p>Try sorting by <em>species</em>. Anything strange there?</p></li>
+</ul>
+
+<h2>Conditional formatting</h2>
+
+<p>Use with caution! But a great way to flag inconsistent values when entering data.</p>
+
+<p>Conditional formatting basically can do something like color code your values by some
+criteria or lowest to highest. This makes it easy to scan your data for outliers.</p>
+
+<p>Let&#39;s try this again with weight. Go to <strong>Format</strong> then <strong>Conditional Formatting</strong>.</p>
+
+<p>We&#39;ll do the <em>2-Color Scale</em> with Lowest to Highest for the orange colors. Then we&#39;ll 
+apply that to the <em>wgt</em> column again. Now we can scan through and different colors will
+stand out. Again, do we notice any strange values?</p>
+
+<p>It is nice to do be able to do these scans in spreadsheets, but we also can do these
+checks in a programming language like R, or in OpenRefine or SQL. </p>
+
+<p>Previous:<a href="03-dates-as-data.html">Dates as data.</a> Next: <a href="05-exporting-data.html">Exporting data from spreadsheets.</a></p>
+
+	  <!-- end content -->
+	</div>
+      </div>
+
+      <div class="footer">
+  <a class="label swc-blue-bg" href="">Facebook</a>
+  <a class="label swc-blue-bg" href="">Google+</a>
+  <a class="label swc-blue-bg" href="">Twitter</a>
+  <a class="label swc-blue-bg" href="">GitHub</a>
+  <a class="label swc-blue-bg" href="./LICENSE.html">License</a>
+  <a class="bugreport label swc-blue-bg" href="mailto:?subject=bug%20in%2004-quality-control.md">Bug Report</a>
+</div>
+
+    </div>
+    <!-- Le javascript
+================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script src="./js/jquery-1.9.1.min.js"></script>
+<script src="./js/bootstrap/bootstrap.min.js"></script>
+
+  </body>
+</html>

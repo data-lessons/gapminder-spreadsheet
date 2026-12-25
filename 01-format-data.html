@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    
+      <title>Formatting data tables in Spreadsheets</title>
+    
+    <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico" />
+<link href="./css/bootstrap/bootstrap.css" rel="stylesheet" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link href="./css/bootstrap/bootstrap-responsive.css" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="./css/swc.css" />
+<link rel="stylesheet" type="text/css" href="./css/swc-bootstrap.css" />
+<meta charset="UTF-8" />
+<meta http-equiv="last-modified" content="" />
+<!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+<!--[if lt IE 9]>
+  <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+
+    <link rel="stylesheet" type="text/css" href="./css/lesson.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="banner">
+  <a href="http://datacarpentry.org" title="Data Carpentry">
+    <img alt="Data Carpentry banner" src="./img/DC1_logo_small.png" height="50px" />
+  </a>
+</div>
+
+
+      <div class="row-fluid">
+        <div class="span10 offset1">
+	  <!-- start content -->
+          
+          <h1>Formatting data tables in Spreadsheets</h1>
+          
+          <p>Authors: <strong>Christie Bahlai</strong>, <strong>Aleksandra Pawlik</strong><br>
+Contributors: <strong>Jennifer Bryan</strong>, <strong>Alexander Duryee</strong>, <strong>Jeffrey Hollister</strong>, <strong>Daisie Huang</strong>, <strong>Owen Jones</strong>, 
+<strong>Ben Marwick</strong> and <strong>Sebastian Kupny</strong>.</p>
+
+<h2>Learning Objectives</h2>
+
+<ul>
+<li>Learning best practices for recording and formatting data in spreadsheets</li>
+<li>Understanding the correspondence between columns and rows in spreadsheets 
+and data structure</li>
+<li>Understanding the correspondence between spreadsheet cells, columns and rows 
+and data observations and values</li>
+</ul>
+
+<p>The most common mistake made is treating the program like it is a lab
+notebook - that is, relying on <strong>context</strong>, notes in the margin,
+spatial layout of data and fields to convey information. As humans, we
+can (usually) interpret these things, but computers are dumb, and
+unless we explain to the computer what every single thing means (and
+that can be hard!), it will not be able to see how our data fit
+together.</p>
+
+<p>Using the power of computers, we can manage and analyze data in much more 
+effective and faster ways, but to use that power, we have to set up
+our data for the computer to be able to understand it (and computers are very 
+literal).</p>
+
+<p>This is why it’s extremely important to set up <strong>well-formatted
+tables</strong> from the outset - before you even start entering data from
+your very first preliminary experiment. <strong>Data organization is the
+foundation of your research project.</strong> It can make it easier or harder
+to work with your data throughout your analysis, so it&#39;s worth
+thinking about when you&#39;re doing your data entry or setting up your
+experiment. You can set things up in a different way in spreadsheets,
+but it limits your ability to work with the data in other programs or
+have the you-of-6-months-from-now or your collaborator work with the
+data.</p>
+
+<blockquote>
+<p><strong>Note:</strong> the best layouts/formats (as well as software and
+interfaces) for <strong>data entry</strong> and <strong>data analysis</strong> might be
+different. It is important to take this into account, and ideally
+automate the conversion from one to another.</p>
+</blockquote>
+
+<h3>Keeping track of your analyses</h3>
+
+<p>When you&#39;re working with spreadsheets, during data clean up or analyses, it&#39;s
+very easy to end up with a spreadsheet that looks very different from the one
+you started with. In order to be able to reproduce your analyses or figure out
+what you did when Reviewer #3 asks for a different analysis, <strong>you must</strong></p>
+
+<ul>
+<li><strong>create a new file or tab with your cleaned or analyzed data.</strong> Do not modify
+that original dataset, or you will never know where you started!</li>
+<li><strong>keep track of the steps you took in your clean up or analysis.</strong> You should track 
+these steps as you would any step in an experiment. You can
+do this in another text file, or a good option is to create a new tab in your spreadsheet
+with your notes. This way the notes and data stay together.</li>
+</ul>
+
+<p>This might be an example of a spreadsheet setup:</p>
+
+<p><img src="fig/spreadsheet-setup.png" alt="spreadsheet setup"></p>
+
+<p>Put these principles in to practice today during your Exercises. </p>
+
+<h3>Structuring data in spreadsheets</h3>
+
+<p>The cardinal rules of using spreadsheet programs for data:</p>
+
+<ol>
+<li>Put all your <strong>variables in columns</strong> - the thing you&#39;re measuring,
+like &#39;weight&#39; or &#39;temperature&#39;.</li>
+<li>Put each <strong>observation in its own row</strong>.</li>
+<li><strong>Don&#39;t combine multiple pieces of information in one
+cell</strong>. Sometimes it just seems like one thing, but think if that&#39;s
+the only way you&#39;ll want to be able to use or sort that data.</li>
+<li><strong>Leave the raw data raw</strong> - don&#39;t mess with it!</li>
+<li>Export the cleaned data to a <strong>text based format</strong> like CSV. This
+ensures that anyone can use the data, and is the format required by
+most data repositories.</li>
+</ol>
+
+<p>For instance, we have data from a survey of small mammals in a desert
+ecosystem. Different people have gone to the field and entered data in
+to a spreadsheet. They keep track of things like species, plot,
+weight, sex and date collected.</p>
+
+<p>If they were to keep track of the data like this:</p>
+
+<p><img src="fig/multiple-info.png" alt="multiple-info example"></p>
+
+<p>the problem is that species and sex are in the same field. So, if they wanted to 
+look at all of one species or look at different weight distributions by sex, 
+it would be hard to set up the data to do this. If instead we put sex and species 
+in different columns, you can see that it would be much easier. </p>
+
+<h3>Columns for variables and rows for observations</h3>
+
+<p>The rule of thumb, when setting up a datasheet, is <strong>columns =
+variables</strong>, <strong>rows = observations</strong>, <strong>cells = data</strong> (values).</p>
+
+<p>So, instead we should have:</p>
+
+<p><img src="fig/single-info.png" alt="single-info example"></p>
+
+<h2>Exercise</h2>
+
+<p>We&#39;re going to take a messy version of the survey data and clean it up.</p>
+
+<ul>
+<li><p>Download the data by clicking <a href="https://www.dropbox.com/s/oirb1rzjzb1vjsg/gapminder-messy.xls?dl=1">here</a></p></li>
+<li><p>Open up the data in a spreadsheet program </p></li>
+<li><p>You can see that there are four tabs. Data was collected from different sources by 
+different people. Now
+you&#39;re the person in charge of this project and you want to be able to start doing
+statistics with the data. </p></li>
+<li><p>With the person next to you, look at the messy data and identify some things wrong
+with this spreadsheet for good computer organization.</p></li>
+</ul>
+
+<blockquote>
+<p><strong>Important</strong> Do not forget of our first piece of advice, the
+<strong>create a new file (or tab)</strong> for the cleaned data, <strong>never
+modify the original (raw) data</strong>.</p>
+</blockquote>
+
+<p>After you go through this exercise, we&#39;ll discuss as a group what you think was wrong
+with this data.</p>
+
+<p>An excellent reference, in particular with regard to R scripting is</p>
+
+<blockquote>
+<p>Hadley Wickham, <em>Tidy Data</em>, Vol. 59, Issue 10, Sep 2014, Journal of
+Statistical Software. <a href="http://www.jstatsoft.org/v59/i10">http://www.jstatsoft.org/v59/i10</a>.</p>
+</blockquote>
+
+<!-- *Instructors see notes in 'instructors_notes.md' on this exercise.* -->
+
+<p>Previous: <a href="00-intro.html">Introduction</a>
+Next: <a href="02-common-mistakes.html">Formatting problems</a></p>
+
+	  <!-- end content -->
+	</div>
+      </div>
+
+      <div class="footer">
+  <a class="label swc-blue-bg" href="">Facebook</a>
+  <a class="label swc-blue-bg" href="">Google+</a>
+  <a class="label swc-blue-bg" href="">Twitter</a>
+  <a class="label swc-blue-bg" href="">GitHub</a>
+  <a class="label swc-blue-bg" href="./LICENSE.html">License</a>
+  <a class="bugreport label swc-blue-bg" href="mailto:?subject=bug%20in%2001-format-data.md">Bug Report</a>
+</div>
+
+    </div>
+    <!-- Le javascript
+================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script src="./js/jquery-1.9.1.min.js"></script>
+<script src="./js/bootstrap/bootstrap.min.js"></script>
+
+  </body>
+</html>
